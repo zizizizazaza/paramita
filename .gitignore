@@ -1,0 +1,3 @@
+# local backups of earlier versions
+index-v*.html
+.DS_Store
