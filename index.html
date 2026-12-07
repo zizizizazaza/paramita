@@ -1,10 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paramita Capital</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..700&family=Funnel+Sans:wght@300..600&family=Geist+Mono:wght@300..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@200..700&family=Funnel+Sans:wght@300..600&family=Geist+Mono:wght@300..500&display=swap" rel="stylesheet">
 <style>
 /* Layout: light, monochrome, every picture is data. Hero = a live landscape of simulated outcomes (one ridge per moment in time).
    Then: three audiences with data glyphs, a model lab (actors push on a distribution), a scroll-scrubbed price short, four jobs, guardrails, why now, fees + team, contact.
@@ -554,8 +557,36 @@ footer{border-top:1px solid var(--line)}
 .mag{transition:background .25s, border-color .25s, color .25s, box-shadow .25s, transform .5s var(--ease)}
 .mag.pull{transition:background .25s, border-color .25s, color .25s, box-shadow .25s, transform .12s linear}
 .mag .arr, .mag .lbl{display:inline-block}
+/* Thesis (fund screening + 3D dot peak) & How (3-column methodology + procedural art) */
+.screen{display:grid; grid-template-columns:5fr 7fr; gap:64px; align-items:center}
+.screen h2{font-size:clamp(1.85rem, 3.1vw, 2.8rem); line-height:1.08; letter-spacing:-.03em}
+.screen .lede{margin-top:18px; max-width:44ch; font-size:17px; color:var(--ink-2)}
+.criteria{list-style:none; margin:36px 0 0; padding:0; border-top:1px solid var(--line-2)}
+.criteria li{padding:18px 0; border-bottom:1px solid var(--line); font-size:16px; line-height:1.5; color:var(--muted)}
+.criteria li b{font-weight:500; color:var(--ink)}
+.peak{position:relative; height:440px}
+.peak canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+
+.meth-head{max-width:640px}
+.meth-head .lede{margin-top:18px}
+.meth{margin-top:56px; display:grid; grid-template-columns:repeat(3, 1fr); gap:48px 40px; border-top:1px solid var(--line-2); padding-top:40px}
+.mcol{display:flex; flex-direction:column}
+.mviz{position:relative; height:196px; margin-bottom:28px}
+.mviz canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+.mcol .mn{font:400 12px/1 var(--f-mono); letter-spacing:.08em; color:var(--acc)}
+.mcol h3{margin-top:12px; font-size:1.4rem; line-height:1.2; letter-spacing:-.018em}
+.mcol p{margin-top:10px; font-size:15px; line-height:1.58; color:var(--ink-2); max-width:34ch}
+
+@media (max-width:900px){
+  .screen{grid-template-columns:1fr; gap:36px}
+  .peak{height:320px}
+  .meth{grid-template-columns:1fr; gap:44px}
+  .mviz{height:168px; margin-bottom:20px}
+}
 @media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} html{scroll-behavior:auto} }
 </style>
+</head>
+<body>
 
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="nav" id="nav">
@@ -592,17 +623,18 @@ footer{border-top:1px solid var(--line)}
   </section>
 
   <section id="thesis" class="sec wrap">
-    <div class="th">
+    <div class="screen">
       <div>
-        <h2 class="reveal">The next great AI company will sell discoveries, not conversations.</h2>
-        <p class="lede reveal">A model proposes thousands of candidate molecules. A robotic lab tests the most promising few hundred overnight. The results make the next round of guesses better. Once that loop runs by itself, discovery becomes a product. We invest in the companies that own it.</p>
+        <h2 class="reveal">We back discovery, not chatbots.</h2>
+        <p class="lede reveal">Hundreds of AI companies pitch every quarter. We filter out the noise and invest only in the few building real scientific moats.</p>
+        <ul class="criteria">
+          <li><b>Real scientific output.</b> New molecules, materials, or mechanisms&mdash;never another chat wrapper.</li>
+          <li><b>Proprietary lab data.</b> Experiments that generate data competitors cannot buy with more compute.</li>
+          <li><b>Category leader.</b> We back number one and hold through listing in a closed-end fund.</li>
+        </ul>
       </div>
-      <div class="loop" id="loop" role="img" aria-label="A loop of three steps: the model proposes 10,000 candidates, a robotic lab tests 300 overnight, and every result retrains the model.">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rc" cx="50" cy="50" r="38"/><circle class="arc" id="lp-arc" cx="50" cy="50" r="38" transform="rotate(-90 50 50)"/><circle class="dot" id="lp-dot" cx="50" cy="12" r="1.5"/></svg>
-        <div class="loop-c" aria-hidden="true"><b id="lp-turn">1</b><span>turns so far, each one using the last</span></div>
-        <div class="node on" style="left:50%; top:12%"><b>10,000</b><span>candidates the model proposes</span></div>
-        <div class="node" style="left:82.9%; top:69%"><b>300</b><span>tested overnight by a robotic lab</span></div>
-        <div class="node" style="left:17.1%; top:69%"><b>Every result</b><span>goes back into the model</span></div>
+      <div class="peak" id="peak">
+        <canvas id="peakc" role="img" aria-label="A 3D dot-matrix landscape where most companies stay flat and only the rare category leaders rise into a cobalt peak."></canvas>
       </div>
     </div>
   </section>
@@ -632,22 +664,30 @@ footer{border-top:1px solid var(--line)}
     <p class="note">Target allocations, not commitments. They describe no current holding.</p>
   </section>
 
-  <section id="how" class="how" aria-label="How it works">
-    <div class="how-pin">
-      <div class="wrap how-in">
-        <div class="how-text">
-          <h2>How a deal gets decided.</h2>
-          <ol class="how-steps" id="how-steps">
-            <li class="on"><span class="n">1 / 3</span><h3>Build the company&rsquo;s world.</h3><p>The company goes in with the people who decide its fate: a rival, the regulator, the insurers who pay, its lead scientist and the next round&rsquo;s investors. Loka&rsquo;s model has each of them behave like the real thing.</p></li>
-            <li><span class="n">2 / 3</span><h3>Change one thing.</h3><p>A rival ships first. Insurers push the price down, next-round investors ask for a discount, the regulator does nothing new. Every reaction feeds the next one.</p></li>
-            <li><span class="n">3 / 3</span><h3>Play out ten thousand futures.</h3><p>They add up to a fair price, a position size and the few facts that would change the answer. A partner reads it, then signs or does not.</p></li>
-          </ol>
-        </div>
-        <div class="how-viz">
-          <canvas id="howc" role="img" aria-label="A company in the middle, five people around it. A rival ships first, the reaction spreads to the others, and the company's futures fan out into a decision: invest at a lower valuation."></canvas>
-          <div class="how-out" id="how-out"><b>Invest lower</b><span>Up to $72M valuation, down from $90M</span></div>
-        </div>
-      </div>
+  <section id="how" class="sec wrap" aria-label="How it works">
+    <div class="meth-head">
+      <h2 class="reveal">How a deal gets decided.</h2>
+      <p class="lede reveal">Machines map the risk and price the downside. Partners make the call.</p>
+    </div>
+    <div class="meth">
+      <article class="mcol reveal">
+        <div class="mviz"><canvas id="mv1" aria-hidden="true"></canvas></div>
+        <span class="mn">01</span>
+        <h3>Map the variables</h3>
+        <p>We look past the pitch deck&mdash;structuring the science, competitors, regulators, and commercial constraints into a live model.</p>
+      </article>
+      <article class="mcol reveal">
+        <div class="mviz"><canvas id="mv2" aria-hidden="true"></canvas></div>
+        <span class="mn">02</span>
+        <h3>Agent stress test</h3>
+        <p>Autonomous AI agents simulate thousands of market shifts and competitive reactions to surface what actually moves the outcome.</p>
+      </article>
+      <article class="mcol reveal">
+        <div class="mviz"><canvas id="mv3" aria-hidden="true"></canvas></div>
+        <span class="mn">03</span>
+        <h3>Partner conviction</h3>
+        <p>Simulation sets a fair valuation range and downside boundary. Partners weigh the reasoning, set terms, and hold for the long run.</p>
+      </article>
     </div>
   </section>
 
@@ -967,17 +1007,44 @@ footer{border-top:1px solid var(--line)}
     var io = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); h.classList.add('in'); } }, {rootMargin:'0px 0px -12% 0px'}); io.observe(h);
   });
 
-  // thesis: the discovery loop keeps turning
+  // thesis: pure 3D dot-matrix landscape (outliers rise into the blue peak)
   (function(){
-    var lp = $('loop'); if(!lp) return;
-    var dot = $('lp-dot'), arc = $('lp-arc'), nodes = lp.querySelectorAll('.node'), turn = $('lp-turn'), C = 2*Math.PI*38, P = 7500, on = -1;
-    arc.style.strokeDasharray = '0 ' + C;
-    loop(lp, function(t){
-      var e = reduce ? 0 : t/P, f = e - Math.floor(e), a = -Math.PI/2 + f*Math.PI*2;
-      dot.setAttribute('cx', (50 + 38*Math.cos(a)).toFixed(2)); dot.setAttribute('cy', (50 + 38*Math.sin(a)).toFixed(2));
-      arc.style.strokeDasharray = (f*C).toFixed(2) + ' ' + C.toFixed(2);
-      var k = Math.min(2, Math.floor(f*3)); if(k !== on){ on = k; nodes.forEach(function(n, i){ n.classList.toggle('on', i === k); }); }
-      turn.textContent = String(Math.floor(e) + 1);
+    var box = $('peak'), cv = $('peakc'); if(!box || !cv) return;
+    var GC = 74, GR = 46, G = [], PK = {u:.4, v:-.2}, R0 = rng(5);
+    for(var r=0;r<GR;r++) for(var c=0;c<GC;c++) G.push({u:c/(GC - 1)*2 - 1, v:r/(GR - 1)*2 - 1});
+    var ranked = G.map(function(p, i){ return {i:i, d:Math.hypot((p.u - PK.u)*1.1, p.v - PK.v) + R0()*.03}; }).sort(function(a, b){ return a.d - b.d; });
+    var SEL = {}; for(var k=0;k<220;k++) SEL[ranked[k].i] = 1;
+    function hgt(u, v, t){
+      return .64*Math.exp(-((u - PK.u)*(u - PK.u) + (v - PK.v)*(v - PK.v))/.044)
+           + .22*Math.exp(-((u + .52)*(u + .52) + (v - .28)*(v - .28))/.11)
+           + .15*Math.exp(-((u + .05)*(u + .05) + (v + .64)*(v + .64))/.07)
+           + .18*Math.exp(-((u - .68)*(u - .68) + (v - .58)*(v - .58))/.09)
+           + .03*Math.sin(u*6 + t)*Math.cos(v*5 + t*.7);
+    }
+    var PHI = .64, cph = Math.cos(PHI), sph = Math.sin(PHI);
+    loop(box, function(time){
+      var o = fit(cv), x = o.x, W = o.w, H = o.h; if(!W) return;
+      x.clearRect(0, 0, W, H);
+      var t = reduce ? 0 : time*.00055, ang = -.42 + (reduce ? 0 : Math.sin(time*.00015)*.22), ca = Math.cos(ang), sa = Math.sin(ang);
+      var S = Math.min(W*.44, H*.62), cx = W*.5, cy = H*.6;
+      function pj(u, v, h){
+        var X0 = u*1.15, Z0 = v*.9, X = X0*ca - Z0*sa, Z = X0*sa + Z0*ca;
+        var y2 = h*cph - Z*sph, z2 = h*sph + Z*cph, k = 3.2/(3.2 - z2*.9);
+        return [cx + X*S*k, cy - y2*S*k, k];
+      }
+      x.fillStyle = 'rgb(' + INK + ')';
+      for(var i=0;i<G.length;i++){
+        if(SEL[i]) continue;
+        var p = G[i], h = hgt(p.u, p.v, t), q = pj(p.u, p.v, h), nr = clamp((q[2] - .82)/.36), s = .9 + nr*1.45;
+        x.globalAlpha = .13 + nr*.4 + h*.32; x.fillRect(q[0] - s/2, q[1] - s/2, s, s);
+      }
+      x.fillStyle = 'rgb(' + ACC + ')';
+      for(var i=0;i<G.length;i++){
+        if(!SEL[i]) continue;
+        var p = G[i], h = hgt(p.u, p.v, t), q = pj(p.u, p.v, h), s = 1.4 + q[2]*1.5;
+        x.globalAlpha = .45 + clamp((q[2] - .82)/.36)*.55; x.beginPath(); x.arc(q[0], q[1], s/1.65, 0, 7); x.fill();
+      }
+      x.globalAlpha = 1;
     });
   })();
 
@@ -994,72 +1061,108 @@ footer{border-top:1px solid var(--line)}
     a.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse') set(null); });
   })();
 
-  // how it works: three steps, one stage, driven by scroll
+  // how it works: 3 procedural drawings (01 variable lattice, 02 multi-agent stress test, 03 convergence)
   (function(){
-    var sec = $('how'), cv = $('howc'), steps = $('how-steps').children, out = $('how-out'); if(!sec) return;
-    var p = reduce ? 1 : 0, cur = -1;
-    var ACT = [['Rival','Ships first',1],['Regulator','No change',0],['Insurers','Push price down',1],['Lead scientist','Stays',0],['Next-round investors','Want a discount',1,'Next round']];
-    var T = 60, N = innerWidth < 760 ? 260 : 520, PATHS = simPaths({mu:.006, sigma:.085, jp:.008, j:.7}, 3141, N, T);
-    var MED = []; for(var t=0;t<=T;t++){ var col = PATHS.map(function(a){ return a[t]; }); MED.push(quant(col, .5)); }
-    var WIN = PATHS.map(function(a){ return a[T] >= 0; });
-    var ease = function(x){ return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2; };
-    function label(x, txt, px, py, col, al, font, align){ x.globalAlpha = al; x.fillStyle = col; x.font = font; x.textAlign = align || 'center'; x.fillText(txt, px, py); x.globalAlpha = 1; }
-    var SANS = getComputedStyle(document.body).fontFamily;
-    var lp = loop(cv, function(time){
-      var r = fit(cv), x = r.x, W = r.w, H = r.h; if(!W) return;
-      x.clearRect(0, 0, W, H);
-      var s1 = clamp(p/.28), s2 = clamp((p - .36)/.24), s3 = clamp((p - .68)/.26), e3 = ease(s3);
-      var cx = lerp(W*.5, W*.09, e3), cy = H*.5, R = Math.min(W, H)*.33, small = W < 520;
-      var net = 1 - clamp(s3*1.6);
-      var pos = ACT.map(function(a, i){ var th = -Math.PI/2 + i*Math.PI*2/5; return [W*.5 + Math.cos(th)*R*1.12, H*.5 + Math.sin(th)*R]; });
-      // links and people
-      ACT.forEach(function(a, i){
-        var ai = clamp(s1*5.2 - i)*net; if(ai <= 0) return;
-        var q = pos[i], hot = s2 > 0 && i === 0, moved = a[2] && s2 > .45;
-        x.strokeStyle = 'rgba(' + (hot ? ACC : INK) + ',' + ((hot ? .55 : .16)*ai) + ')'; x.lineWidth = hot ? 1.2 : .9;
-        x.beginPath(); x.moveTo(q[0], q[1]); x.lineTo(lerp(q[0], cx, ai), lerp(q[1], cy, ai)); x.stroke();
-        x.globalAlpha = ai; x.beginPath(); x.arc(q[0], q[1], hot ? 6 : 4.5, 0, 7); x.fillStyle = hot ? 'rgb(' + ACC + ')' : moved ? 'rgba(' + ACC + ',.18)' : '#F7F6F2'; x.fill();
-        x.strokeStyle = hot || moved ? 'rgb(' + ACC + ')' : 'rgba(' + INK + ',.7)'; x.lineWidth = 1; x.stroke(); x.globalAlpha = 1;
-        var below = q[1] > H*.5, ly = below ? q[1] + 22 : q[1] - (small ? 26 : 30), ry = below ? ly + (small ? 15 : 17) : q[1] - 13;
-        label(x, small && a[3] ? a[3] : a[0], q[0], ly, hot ? 'rgb(' + ACC + ')' : 'rgb(' + INK + ')', ai, '500 ' + (small ? 11.5 : 13) + 'px ' + SANS);
-        var rv = clamp(s2*3 - (i === 0 ? 0 : .6 + i*.25))*net;
-        if(rv > 0) label(x, a[1], q[0], ry, a[2] ? 'rgb(' + ACC + ')' : 'rgba(' + INK + ',.5)', rv, '400 ' + (small ? 10.5 : 12) + 'px ' + SANS);
+    // 01: tilted 3D variable lattice with highlighted anchor nodes
+    var c1 = $('mv1');
+    if(c1){
+      var N1 = [], E1 = [], key = {0:1, 7:1, 12:1, 18:1, 24:1};
+      for(var y=0;y<5;y++) for(var z=0;z<5;z++){
+        var u = (y - 2)/2, v = (z - 2)/2;
+        N1.push([u, v, .22*Math.sin(u*2.4)*Math.cos(v*2.4)]);
+        var idx = y*5 + z;
+        if(y < 4) E1.push([idx, idx + 5]);
+        if(z < 4) E1.push([idx, idx + 1]);
+      }
+      loop(c1, function(time){
+        var o = fit(c1), x = o.x, W = o.w, H = o.h; if(!W) return;
+        x.clearRect(0, 0, W, H);
+        var ang = .55 + (reduce ? 0 : time*.00022), ca = Math.cos(ang), sa = Math.sin(ang);
+        var S = Math.min(W*.34, H*.44), cx = W*.46, cy = H*.54;
+        var P = N1.map(function(p){
+          var X = p[0]*ca - p[1]*sa, Z = p[0]*sa + p[1]*ca;
+          var y2 = p[2]*.72 - Z*.56, z2 = p[2]*.56 + Z*.72, k = 3/(3 - z2*.7);
+          return [cx + X*S*k, cy - y2*S*k, k];
+        });
+        x.strokeStyle = 'rgba(' + INK + ',.14)'; x.lineWidth = .9; x.beginPath();
+        E1.forEach(function(e){ x.moveTo(P[e[0]][0], P[e[0]][1]); x.lineTo(P[e[1]][0], P[e[1]][1]); });
+        x.stroke();
+        P.forEach(function(q, i){
+          if(key[i]){
+            x.fillStyle = 'rgb(' + ACC + ')'; x.beginPath(); x.arc(q[0], q[1], 3.1, 0, 7); x.fill();
+            x.strokeStyle = 'rgba(' + ACC + ',.32)'; x.lineWidth = 1; x.beginPath(); x.arc(q[0], q[1], 6.5, 0, 7); x.stroke();
+          } else {
+            x.fillStyle = 'rgba(' + INK + ',.42)'; x.beginPath(); x.arc(q[0], q[1], 1.4, 0, 7); x.fill();
+          }
+        });
       });
-      // pulses: from the rival to the company, then out to everyone else
-      if(s2 > 0 && net > 0 && !reduce){
-        var ph = (time*.00045) % 1;
-        var a0 = pos[0], k1 = clamp(ph*2), k2 = clamp(ph*2 - 1);
-        if(ph < .5){ x.fillStyle = 'rgba(' + ACC + ',' + (.9*net) + ')'; x.beginPath(); x.arc(lerp(a0[0], cx, k1), lerp(a0[1], cy, k1), 3, 0, 7); x.fill(); }
-        else for(var i=1;i<5;i++){ var q = pos[i]; x.fillStyle = 'rgba(' + ACC + ',' + (.75*net*(1 - k2*.4)) + ')'; x.beginPath(); x.arc(lerp(cx, q[0], k2), lerp(cy, q[1], k2), 2.6, 0, 7); x.fill(); }
-      }
-      // futures fan out from the company
-      if(s3 > 0){
-        var ex = W*.97, Y = function(v){ return cy - v*H*.17; }, tl = Math.max(1, T*e3);
-        x.lineWidth = .6;
-        for(var i=0;i<PATHS.length;i++){
-          var a = PATHS[i]; x.strokeStyle = WIN[i] ? 'rgba(' + ACC + ',.13)' : 'rgba(' + INK + ',.09)';
-          x.beginPath(); x.moveTo(cx, cy); for(var t=1;t<=tl;t++) x.lineTo(cx + (ex - cx)*t/T, Y(a[t])); x.stroke();
-        }
-        x.strokeStyle = 'rgba(' + INK + ',.22)'; x.lineWidth = 1; x.setLineDash([2, 4]); x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + (ex - cx)*tl/T, cy); x.stroke(); x.setLineDash([]);
-        x.strokeStyle = 'rgba(247,246,242,.85)'; x.lineWidth = 4; x.lineJoin = 'round'; x.beginPath(); x.moveTo(cx, Y(MED[0])); for(var t=1;t<=tl;t++) x.lineTo(cx + (ex - cx)*t/T, Y(MED[t])); x.stroke();
-        x.strokeStyle = 'rgb(' + ACC + ')'; x.lineWidth = 1.6; x.stroke();
-      }
-      // the company
-      var ca = clamp(s1*3);
-      x.globalAlpha = ca; x.beginPath(); x.arc(cx, cy, 9, 0, 7); x.fillStyle = 'rgb(' + INK + ')'; x.fill();
-      x.beginPath(); x.arc(cx, cy, 15, 0, 7); x.strokeStyle = 'rgba(' + INK + ',.18)'; x.lineWidth = 1; x.stroke(); x.globalAlpha = 1;
-      var la = ca*(1 - clamp(s3*2.2));
-      label(x, 'Protein design', cx, cy + 34, 'rgb(' + INK + ')', la, '500 ' + (small ? 12.5 : 14) + 'px ' + SANS);
-      label(x, 'Raising $18M', cx, cy + (small ? 50 : 52), 'rgba(' + INK + ',.55)', la, '400 ' + (small ? 11 : 12.5) + 'px ' + SANS);
-    });
-    function update(){
-      if(!reduce){ var r = sec.getBoundingClientRect(), span = r.height - innerHeight; p = span > 0 ? clamp(-r.top/span) : 0; }
-      var k = p < .34 ? 0 : p < .66 ? 1 : 2;
-      if(k !== cur){ cur = k; [].forEach.call(steps, function(li, i){ li.classList.toggle('on', reduce || i === k); }); }
-      out.classList.toggle('on', p > .9);
-      lp.kick();
     }
-    scrollFns.push(update); update();
+
+    // 02: multi-agent clusters orbiting center with causal signal particles
+    var c2 = $('mv2');
+    if(c2){
+      var R2 = rng(19), CL = [];
+      for(var a=0;a<5;a++){
+        var pts = [];
+        for(var j=0;j<24;j++){ var u = R2()*2 - 1, th = R2()*6.28, rr = Math.cbrt(R2())*8; pts.push([Math.sqrt(1 - u*u)*Math.cos(th)*rr, u*rr]); }
+        CL.push(pts);
+      }
+      loop(c2, function(time){
+        var o = fit(c2), x = o.x, W = o.w, H = o.h; if(!W) return;
+        x.clearRect(0, 0, W, H);
+        var cx = W*.46, cy = H*.52, rx = Math.min(W*.34, 118), ry = Math.min(H*.36, 68);
+        var rot = reduce ? 0 : time*.00018;
+        x.strokeStyle = 'rgba(' + INK + ',.11)'; x.lineWidth = 1; x.setLineDash([2, 4]);
+        x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, 7); x.stroke(); x.setLineDash([]);
+        for(var i=0;i<5;i++){
+          var th = rot + i*Math.PI*2/5 - Math.PI/2;
+          var ax = cx + Math.cos(th)*rx, ay = cy + Math.sin(th)*ry, hot = i === 0 || i === 2 || i === 4;
+          x.strokeStyle = hot ? 'rgba(' + ACC + ',.35)' : 'rgba(' + INK + ',.14)'; x.lineWidth = .9;
+          x.beginPath(); x.moveTo(cx, cy); x.lineTo(ax, ay); x.stroke();
+          if(hot && !reduce){
+            for(var p=0;p<3;p++){
+              var u = ((time*.00045 + p/3 + i*.17) % 1), uu = i === 0 ? 1 - u : u;
+              x.fillStyle = 'rgba(' + ACC + ',' + Math.sin(u*Math.PI) + ')';
+              x.beginPath(); x.arc(lerp(cx, ax, uu), lerp(cy, ay, uu), 1.8, 0, 7); x.fill();
+            }
+          }
+          x.fillStyle = hot ? 'rgb(' + ACC + ')' : 'rgba(' + INK + ',.55)';
+          CL[i].forEach(function(pt){ x.globalAlpha = hot ? .7 : .4; x.fillRect(ax + pt[0] - .8, ay + pt[1] - .8, 1.6, 1.6); });
+          x.globalAlpha = 1;
+        }
+        x.fillStyle = 'rgb(' + INK + ')'; x.beginPath(); x.arc(cx, cy, 4.5, 0, 7); x.fill();
+        x.strokeStyle = 'rgba(' + INK + ',.2)'; x.lineWidth = 1; x.beginPath(); x.arc(cx, cy, 10, 0, 7); x.stroke();
+      });
+    }
+
+    // 03: distribution converging into a single clear valuation & decision point
+    var c3 = $('mv3');
+    if(c3){
+      var R3 = rng(88), L3 = [];
+      for(var i=0;i<44;i++) L3.push({y0:(R3() - .5)*2, w:R3() < .68, ph:R3()*6.28});
+      loop(c3, function(time){
+        var o = fit(c3), x = o.x, W = o.w, H = o.h; if(!W) return;
+        x.clearRect(0, 0, W, H);
+        var x0 = W*.06, x1 = W*.84, cy = H*.52, sp = H*.38;
+        L3.forEach(function(l){
+          x.strokeStyle = l.w ? 'rgba(' + ACC + ',.2)' : 'rgba(' + INK + ',.1)'; x.lineWidth = .8;
+          x.beginPath();
+          for(var s=0;s<=28;s++){
+            var u = s/28, env = Math.pow(1 - u, 1.8), wave = Math.sin(u*5 + l.ph + (reduce ? 0 : time*.0008))*4*env;
+            var px = lerp(x0, x1, u), py = cy + l.y0*sp*env + wave;
+            s ? x.lineTo(px, py) : x.moveTo(px, py);
+          }
+          x.stroke();
+        });
+        // decisive center line & target point
+        x.strokeStyle = 'rgb(' + ACC + ')'; x.lineWidth = 1.6;
+        x.beginPath(); x.moveTo(x0, cy); x.lineTo(x1, cy); x.stroke();
+        x.fillStyle = 'rgb(' + ACC + ')'; x.beginPath(); x.arc(x1, cy, 4.5, 0, 7); x.fill();
+        var pr = reduce ? 11 : 7 + ((time*.0007) % 1)*14, pa = reduce ? .3 : (1 - ((time*.0007) % 1))*.45;
+        x.strokeStyle = 'rgba(' + ACC + ',' + pa + ')'; x.lineWidth = 1;
+        x.beginPath(); x.arc(x1, cy, pr, 0, 7); x.stroke();
+      });
+    }
   })();
 
   // gap: pinned, the years fill as you scroll
@@ -1152,3 +1255,5 @@ footer{border-top:1px solid var(--line)}
   });
 })();
 </script>
+</body>
+</html>
